@@ -83,7 +83,7 @@ def call_huggingface(prompt: str, url: str = HF_MODEL_URL):
                 text = data[0].get("generated_text", "").strip()
                 if text and len(text) > 60:
                     return text, "HuggingFace"
-        if r.status_code == 503:
+        if r.status_code == 503 and url != HF_BACKUP_URL:
             return call_huggingface(prompt, HF_BACKUP_URL)
         return None, f"HF {r.status_code}"
     except requests.Timeout:
