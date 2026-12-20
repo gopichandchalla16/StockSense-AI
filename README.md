@@ -169,6 +169,18 @@ India has **14 crore+ demat accounts**. If 5% (70 lakh users) use StockSense AI:
 
 ---
 
+## Known Limitations
+
+- **Only four agents run inside the LangGraph pipeline.** The graph in `orchestrator/langgraph_flow.py` has four nodes: pattern detector, signal finder, news sentiment and explanation. It stops early if price data is unusable. The FII and DII, IPO, morning briefing and portfolio chat agents are separate modules that the Streamlit app calls directly, outside the graph. The repository contains eight agent modules in total, and the architecture diagram above shows a simplified single flow.
+- **Data sources are unofficial and can fail.** Prices, fundamentals and news come from `yfinance`, which is not an official feed and can be delayed, rate limited or empty. The FII and DII and IPO agents call NSE website endpoints with browser style headers, and NSE can block or change them without notice. Agents return partial or empty results when this happens.
+- **Brief quality is not measured.** There is no evaluation of whether the generated briefings or the IPO verdicts are correct, and the signals are rule based thresholds. This is educational output, not investment advice.
+- **The Business Impact numbers are assumptions.** The user counts, time saved and revenue figures here and in `impact_model.md` are projections from stated assumptions. They are not measurements from real users.
+- **"Zero downtime" means the app degrades, not that it stays accurate.** When Gemini and Hugging Face both fail, the offline rule engine produces a templated summary. It does not use fresh language model analysis.
+- **Third party model endpoints can change.** The Hugging Face tier uses the free Inference API endpoints for Mistral 7B and flan-t5 and the Gemini tier uses `gemini-2.0-flash`. Availability, quotas and model versions are outside this repository's control.
+- **Test coverage is narrow.** `tests/test_router_fallback.py` covers the Hugging Face retry and offline fallback logic. The agents, the graph and the ticker resolver have no automated tests.
+
+---
+
 ## ⚠️ Disclaimer
 
 StockSense AI is for educational purposes only. Not SEBI-registered investment advice. Always do your own research and consult a SEBI-registered advisor before investing.
